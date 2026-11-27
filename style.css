@@ -1,0 +1,162 @@
+/* BASIC PAGE DESIGN */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f5f8;
+            margin: 0;
+            color: #222;
+        }
+
+        header {
+            background-color: #263b63;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .top-bar, .notice-form, .search-area, .notice-card {
+            background-color: white;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            border: 1px solid #dddddd;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea, button {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #bbbbbb;
+            border-radius: 5px;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #263b63;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background-color: #405d91;
+        }
+
+        .secondary-button {
+            background-color: #687386;
+        }
+
+        .delete-button {
+            background-color: #b83b3b;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .notice-card h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .notice-info {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .notice-description {
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #e8edf6;
+            color: #263b63;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .urgent {
+            background-color: #ffe1e1;
+            color: #a32020;
+        }
+
+        .high {
+            background-color: #fff0d2;
+            color: #875400;
+        }
+
+        .pinned {
+            border-left: 5px solid #e0a321;
+        }
+
+        .notice-actions button {
+            margin-right: 6px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .empty-message {
+            color: #666;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .attachment {
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar {
+                align-items: flex-start;
+            }
+        }

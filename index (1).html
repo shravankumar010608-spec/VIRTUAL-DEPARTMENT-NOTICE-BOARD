@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Notice Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Department Notice Board</h1>
+        <p>All important academic announcements in one place</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Choose the role of the person using the website -->
+        <section class="top-bar">
+            <div>
+                <strong>Current role:</strong>
+                <select id="userRole" onchange="changeRole()">
+                    <option value="student">Student</option>
+                    <option value="faculty">Faculty</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div id="roleMessage">Students can view notices.</div>
+        </section>
+
+        <!-- Notice creation form: only Faculty and Admin can use it -->
+        <section class="notice-form hidden" id="noticeFormSection">
+            <h2>Create a Notice</h2>
+
+            <form id="noticeForm">
+                <label for="noticeTitle">Notice title</label>
+                <input type="text" id="noticeTitle" placeholder="Enter notice title" required>
+
+                <label for="noticeDescription">Notice details</label>
+                <textarea id="noticeDescription" placeholder="Write the announcement..." required></textarea>
+
+                <div class="form-grid">
+                    <div>
+                        <label for="noticeCategory">Category</label>
+                        <select id="noticeCategory">
+                            <option>Academic</option>
+                            <option>Examination</option>
+                            <option>Events</option>
+                            <option>Placement</option>
+                            <option>General</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="noticePriority">Priority</label>
+                        <select id="noticePriority">
+                            <option>Normal</option>
+                            <option>High</option>
+                            <option>Urgent</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="publishDate">Publish date</label>
+                        <input type="date" id="publishDate" required>
+                    </div>
+
+                    <div>
+                        <label for="expiryDate">Expiry date</label>
+                        <input type="date" id="expiryDate" required>
+                    </div>
+                </div>
+
+                <label for="noticeFile">Attachment (optional)</label>
+                <input type="file" id="noticeFile">
+
+                <button type="submit">Publish Notice</button>
+            </form>
+        </section>
+
+        <!-- Search and filter controls -->
+        <section class="search-area">
+            <h2>Find Notices</h2>
+
+            <label for="searchInput">Search by title or details</label>
+            <input type="text" id="searchInput" placeholder="Type something to search..." oninput="showNotices()">
+
+            <div class="form-grid">
+                <div>
+                    <label for="categoryFilter">Filter by category</label>
+                    <select id="categoryFilter" onchange="showNotices()">
+                        <option value="All">All categories</option>
+                        <option>Academic</option>
+                        <option>Examination</option>
+                        <option>Events</option>
+                        <option>Placement</option>
+                        <option>General</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="noticeView">Notice view</label>
+                    <select id="noticeView" onchange="showNotices()">
+                        <option value="active">Active notices</option>
+                        <option value="pinned">Pinned notices</option>
+                        <option value="archive">Archived notices</option>
+                        <option value="all">All notices</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="listHeading">Published Notices</h2>
+            <div id="noticeList"></div>
+        </section>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
