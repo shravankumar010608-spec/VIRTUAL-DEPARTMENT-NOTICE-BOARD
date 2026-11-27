@@ -1,4 +1,4 @@
-Virtual Department Digital Notice Board
+# Virtual Department Digital Notice Board
 A beginner-friendly digital notice board for academic departments, built
 using HTML, CSS, and JavaScript.
 
